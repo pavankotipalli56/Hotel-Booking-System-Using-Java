@@ -1,0 +1,143 @@
+
+
+
+.admin-layout {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.sidebar-open {
+  margin-left: 250px;
+}
+
+.main-content.sidebar-closed {
+  margin-left: 0;
+}
+
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 250px;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  border-bottom: 1px solid var(--border-color);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-nav {
+  padding: 1rem 0;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: var(--text-primary);
+  text-decoration: none !important;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+  border-bottom: none !important;
+  border-top: none !important;
+  border-right: none !important;
+}
+
+.sidebar-item:hover {
+  background-color: rgba(26, 77, 122, 0.05);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  padding-left: 1.75rem;
+  text-decoration: none !important;
+}
+
+.sidebar-item.active {
+  background-color: rgba(26, 77, 122, 0.1);
+  color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.sidebar-item i {
+  font-size: 1.25rem;
+  width: 24px;
+}
+
+
+.user-layout {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+
+.content-area {
+  min-height: calc(100vh - 70px);
+  padding: 2rem;
+}
+
+
+@media (max-width: 768px) {
+  .main-content.sidebar-open {
+    margin-left: 0;
+  }
+  
+  .sidebar.open {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  
+  .content-area {
+    padding: 1rem;
+  }
+}
+
+
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+}
+
+.hero-section > * {
+  position: relative;
+  z-index: 1;
+}
+
